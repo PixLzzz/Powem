@@ -10,8 +10,12 @@
         <mat-label>Email</mat-label>
         <input matInput type="email" formControlName="email" autocomplete="email">
         <mat-icon matSuffix>email</mat-icon>
-        <mat-error *ngIf="profileForm.get('email').hasError('required')">Email requis</mat-error>
-        <mat-error *ngIf="profileForm.get('email').hasError('email')">Format invalide</mat-error>
+        @if (profileForm.get('email').hasError('required')) {
+          <mat-error>Email requis</mat-error>
+        }
+        @if (profileForm.get('email').hasError('email')) {
+          <mat-error>Format invalide</mat-error>
+        }
       </mat-form-field>
 
       <mat-form-field appearance="outline" class="full-width">
@@ -20,14 +24,20 @@
         <button mat-icon-button matSuffix type="button" (click)="hide = !hide">
           <mat-icon>{{ hide ? 'visibility_off' : 'visibility' }}</mat-icon>
         </button>
-        <mat-error *ngIf="profileForm.get('password').hasError('required')">Mot de passe requis</mat-error>
-        <mat-error *ngIf="profileForm.get('password').hasError('minlength')">6 caracteres minimum</mat-error>
+        @if (profileForm.get('password').hasError('required')) {
+          <mat-error>Mot de passe requis</mat-error>
+        }
+        @if (profileForm.get('password').hasError('minlength')) {
+          <mat-error>6 caracteres minimum</mat-error>
+        }
       </mat-form-field>
 
-      <div class="error-message" *ngIf="errorMessage">
-        <mat-icon>error_outline</mat-icon>
-        <span>{{ errorMessage }}</span>
-      </div>
+      @if (errorMessage) {
+        <div class="error-message">
+          <mat-icon>error_outline</mat-icon>
+          <span>{{ errorMessage }}</span>
+        </div>
+      }
 
       <button class="pill-btn submit-btn" type="submit" [disabled]="profileForm.invalid">
         Se Connecter

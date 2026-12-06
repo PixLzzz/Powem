@@ -5,24 +5,32 @@
     <hr class="divider">
   </div>
 
-  <div class="skills-grid" *ngIf="skills && skills.length > 0">
-    <div class="skill-card card" *ngFor="let skill of skills; let i = index" (click)="onViewSkill(i)">
-      <div class="skill-card-body">
-        <div class="skill-icon">
-          <mat-icon>auto_stories</mat-icon>
+  @if (skills && skills.length > 0) {
+    <div class="skills-grid">
+      @for (skill of skills; track skill; let i = $index) {
+        <div class="skill-card card" (click)="onViewSkill(i)">
+          <div class="skill-card-body">
+            <div class="skill-icon">
+              <mat-icon>auto_stories</mat-icon>
+            </div>
+            <h2 class="skill-name">{{ skill.title }}</h2>
+            @if (skill.description) {
+              <p class="skill-desc">{{ skill.description }}</p>
+            }
+          </div>
+          <div class="skill-card-footer">
+            <span class="read-link">Consulter</span>
+            <mat-icon class="read-arrow">arrow_forward</mat-icon>
+          </div>
         </div>
-        <h2 class="skill-name">{{ skill.title }}</h2>
-        <p class="skill-desc" *ngIf="skill.description">{{ skill.description }}</p>
-      </div>
-      <div class="skill-card-footer">
-        <span class="read-link">Consulter</span>
-        <mat-icon class="read-arrow">arrow_forward</mat-icon>
-      </div>
+      }
     </div>
-  </div>
+  }
 
-  <div class="empty-state" *ngIf="!skills || skills.length === 0">
-    <mat-icon>library_books</mat-icon>
-    <p>Aucune fiche disponible</p>
-  </div>
+  @if (!skills || skills.length === 0) {
+    <div class="empty-state">
+      <mat-icon>library_books</mat-icon>
+      <p>Aucune fiche disponible</p>
+    </div>
+  }
 </div>

@@ -42,32 +42,38 @@
 </div>
 
 <div class="home-content">
-  <div *ngIf="user" class="edit-toggle">
-    <mat-slide-toggle [checked]="isCheck" (change)="onChange()">Modifier</mat-slide-toggle>
-  </div>
-
-  <div *ngIf="isCheck==false" class="content-section">
-    <div class="content-header">
-      <span class="section-num">01</span>
-      <div class="section-rule"></div>
-      <span class="section-label">Introduction</span>
+  @if (user) {
+    <div class="edit-toggle">
+      <mat-slide-toggle [checked]="isCheck" (change)="onChange()">Modifier</mat-slide-toggle>
     </div>
-    <div class="content-card card">
-      <pre class="body-text drop-cap">{{ site.content }}</pre>
-    </div>
-  </div>
+  }
 
-  <div *ngIf="isCheck==true">
-    <form [formGroup]="siteForm" (ngSubmit)="updateSite()">
-      <mat-form-field appearance="outline" class="full-width">
-        <mat-label>Titre</mat-label>
-        <input matInput id="title" formControlName="title">
-      </mat-form-field>
-      <mat-form-field appearance="outline" class="full-width">
-        <mat-label>Contenu</mat-label>
-        <textarea matInput rows="20" id="content" formControlName="content"></textarea>
-      </mat-form-field>
-      <button class="pill-btn" [disabled]="siteForm.invalid" type="submit">Enregistrer</button>
-    </form>
-  </div>
+  @if (isCheck==false) {
+    <div class="content-section">
+      <div class="content-header">
+        <span class="section-num">01</span>
+        <div class="section-rule"></div>
+        <span class="section-label">Introduction</span>
+      </div>
+      <div class="content-card card">
+        <pre class="body-text drop-cap">{{ site.content }}</pre>
+      </div>
+    </div>
+  }
+
+  @if (isCheck==true) {
+    <div>
+      <form [formGroup]="siteForm" (ngSubmit)="updateSite()">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Titre</mat-label>
+          <input matInput id="title" formControlName="title">
+        </mat-form-field>
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Contenu</mat-label>
+          <textarea matInput rows="20" id="content" formControlName="content"></textarea>
+        </mat-form-field>
+        <button class="pill-btn" [disabled]="siteForm.invalid" type="submit">Enregistrer</button>
+      </form>
+    </div>
+  }
 </div>

@@ -5,10 +5,12 @@
       <p class="subtitle">{{ dataSource?.data?.length || 0 }} oeuvre{{ (dataSource?.data?.length || 0) !== 1 ? 's' : '' }}</p>
       <hr class="divider">
     </div>
-    <button *ngIf="user" class="pill-btn" (click)="onNewPoem()">
-      <mat-icon style="font-size:16px;height:16px;width:16px;">add</mat-icon>
-      Nouveau
-    </button>
+    @if (user) {
+      <button class="pill-btn" (click)="onNewPoem()">
+        <mat-icon style="font-size:16px;height:16px;width:16px;">add</mat-icon>
+        Nouveau
+      </button>
+    }
   </div>
 
   <div class="search-bar">
@@ -16,34 +18,43 @@
     <input (keyup)="applyFilter($any($event.target).value)" placeholder="Rechercher..." />
   </div>
 
-  <div class="entries" *ngIf="dataSource">
-    <div
-      class="entry"
-      *ngFor="let poem of dataSource.filteredData; let i = index"
-      (click)="onViewPoem(dataSource.data.indexOf(poem))">
-      <span class="entry-num">{{ i + 1 < 10 ? '0' + (i + 1) : (i + 1) }}</span>
-      <div class="entry-body">
-        <span class="entry-title">{{ poem.title }}</span>
-        <span class="entry-tag" *ngIf="poem.category">{{ poem.category }}</span>
-      </div>
-      <button
-        *ngIf="user"
-        class="delete-btn"
-        mat-icon-button
-        (click)="$event.stopPropagation(); openDialog(poem)">
-        <mat-icon>delete_outline</mat-icon>
-      </button>
-      <mat-icon class="entry-chevron">chevron_right</mat-icon>
+  @if (dataSource) {
+    <div class="entries">
+      @for (poem of dataSource.filteredData; track poem; let i = $index) {
+        <div
+          class="entry"
+          (click)="onViewPoem(dataSource.data.indexOf(poem))">
+          <span class="entry-num">{{ i + 1 < 10 ? '0' + (i + 1) : (i + 1) }}</span>
+          <div class="entry-body">
+            <span class="entry-title">{{ poem.title }}</span>
+            @if (poem.category) {
+              <span class="entry-tag">{{ poem.category }}</span>
+            }
+          </div>
+          @if (user) {
+            <button
+              class="delete-btn"
+              mat-icon-button
+              (click)="$event.stopPropagation(); openDialog(poem)">
+              <mat-icon>delete_outline</mat-icon>
+            </button>
+          }
+          <mat-icon class="entry-chevron">chevron_right</mat-icon>
+        </div>
+      }
+      @if (dataSource.filteredData.length === 0) {
+        <div class="empty-state">
+          <mat-icon>search_off</mat-icon>
+          <p>Aucun resultat</p>
+        </div>
+      }
     </div>
+  }
 
-    <div class="empty-state" *ngIf="dataSource.filteredData.length === 0">
-      <mat-icon>search_off</mat-icon>
-      <p>Aucun resultat</p>
+  @if (!dataSource) {
+    <div class="empty-state">
+      <mat-icon>hourglass_empty</mat-icon>
+      <p>Chargement...</p>
     </div>
-  </div>
-
-  <div class="empty-state" *ngIf="!dataSource">
-    <mat-icon>hourglass_empty</mat-icon>
-    <p>Chargement...</p>
-  </div>
+  }
 </div>

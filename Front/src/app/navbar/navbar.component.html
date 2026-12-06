@@ -14,12 +14,14 @@
   <span class="spacer"></span>
 
   <div class="desktop-auth">
-    <a *ngIf="!isConnected" routerLink="/login" routerLinkActive="nav-active" class="auth-link">Connexion</a>
-    <ng-container *ngIf="isConnected">
+    @if (!isConnected) {
+      <a routerLink="/login" routerLinkActive="nav-active" class="auth-link">Connexion</a>
+    }
+    @if (isConnected) {
       <a routerLink="/addPoem" routerLinkActive="nav-active">+ Poeme</a>
       <a routerLink="/addSkill" routerLinkActive="nav-active">+ Skill</a>
       <button mat-stroked-button (click)="logOut()" class="logout-btn">Deconnexion</button>
-    </ng-container>
+    }
   </div>
 
   <button mat-icon-button class="mobile-only hamburger" (click)="toggleMenu()" aria-label="Menu">
@@ -46,12 +48,14 @@
   </nav>
   <div class="mobile-divider"></div>
   <nav class="mobile-nav mobile-nav--auth">
-    <a *ngIf="!isConnected" routerLink="/login" (click)="closeMenu()">Connexion</a>
-    <ng-container *ngIf="isConnected">
+    @if (!isConnected) {
+      <a routerLink="/login" (click)="closeMenu()">Connexion</a>
+    }
+    @if (isConnected) {
       <a routerLink="/addPoem" (click)="closeMenu()">+ Ajouter Poeme</a>
       <a routerLink="/addSkill" (click)="closeMenu()">+ Ajouter Skill</a>
       <a class="logout-mobile" (click)="logOut()">Deconnexion</a>
-    </ng-container>
+    }
   </nav>
 </div>
 
