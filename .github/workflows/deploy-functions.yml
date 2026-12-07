@@ -1,0 +1,43 @@
+name: Deploy Firebase Functions
+on:
+  push:
+    branches: [dev, main, master]
+    paths:
+      - 'Front/functions/**'
+      - 'Front/firebase.json'
+      - '.github/workflows/deploy-functions.yml'
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    name: Deploy Cloud Functions
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repo
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: Front/functions/package-lock.json
+
+      - name: Install functions dependencies
+        working-directory: Front/functions
+        run: npm ci
+
+      - name: Authenticate with the service account
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          printf '%s' "$FIREBASE_SERVICE_ACCOUNT" > "$RUNNER_TEMP/service-account.json"
+          echo "GOOGLE_APPLICATION_CREDENTIALS=$RUNNER_TEMP/service-account.json" >> "$GITHUB_ENV"
+
+      - name: Deploy
+        working-directory: Front
+        run: npx --yes firebase-tools@15 deploy --only functions --project powem-98484 --non-interactive --force
+
+      - name: Remove credentials
+        if: always()
+        run: rm -f "$RUNNER_TEMP/service-account.json"
