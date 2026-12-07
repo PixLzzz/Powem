@@ -3,7 +3,7 @@ import { Subject } from 'rxjs';
 import { Skill } from './models/skill.model';
 import firebase from 'firebase/compat/app';
 import 'firebase/compat/database';
-import { DataSnapshot } from '@angular/fire/compat/database/interfaces';
+type DataSnapshot = firebase.database.DataSnapshot;
 import { CloudinaryService } from './cloudinary.service';
 
 @Injectable({

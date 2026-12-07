@@ -17,28 +17,34 @@
         </div>
       </div>
 
-      <div *ngIf="user" class="edit-toggle">
-        <mat-slide-toggle [checked]="isCheck" (change)="onChange()">Modifier</mat-slide-toggle>
-      </div>
+      @if (user) {
+        <div class="edit-toggle">
+          <mat-slide-toggle [checked]="isCheck" (change)="onChange()">Modifier</mat-slide-toggle>
+        </div>
+      }
 
-      <div *ngIf="isCheck==false" class="verse-content">
-        <span class="guillemet">&laquo;</span>
-        <pre class="body-text">{{ poemHome.content }}</pre>
-      </div>
+      @if (isCheck==false) {
+        <div class="verse-content">
+          <span class="guillemet">&laquo;</span>
+          <pre class="body-text">{{ poemHome.content }}</pre>
+        </div>
+      }
 
-      <div *ngIf="isCheck==true">
-        <form [formGroup]="poemHomeForm" (ngSubmit)="updatePoemHome()">
-          <mat-form-field appearance="outline" class="full-width">
-            <mat-label>Titre</mat-label>
-            <input matInput id="title" formControlName="title">
-          </mat-form-field>
-          <mat-form-field appearance="outline" class="full-width">
-            <mat-label>Contenu</mat-label>
-            <textarea matInput rows="20" id="content" formControlName="content"></textarea>
-          </mat-form-field>
-          <button class="pill-btn" [disabled]="poemHomeForm.invalid" type="submit">Enregistrer</button>
-        </form>
-      </div>
+      @if (isCheck==true) {
+        <div>
+          <form [formGroup]="poemHomeForm" (ngSubmit)="updatePoemHome()">
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Titre</mat-label>
+              <input matInput id="title" formControlName="title">
+            </mat-form-field>
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Contenu</mat-label>
+              <textarea matInput rows="20" id="content" formControlName="content"></textarea>
+            </mat-form-field>
+            <button class="pill-btn" [disabled]="poemHomeForm.invalid" type="submit">Enregistrer</button>
+          </form>
+        </div>
+      }
     </div>
   </div>
 </div>

@@ -329,8 +329,8 @@ progress::-webkit-progress-value {
 }
 
 .mat-mdc-raised-button.mat-primary {
-  --mdc-protected-button-container-color: var(--primary);
-  --mdc-protected-button-label-text-color: #fff;
+  --mat-button-protected-container-color: var(--primary);
+  --mat-button-protected-label-text-color: #fff;
 }
 
 /* Slide toggle (MDC) */

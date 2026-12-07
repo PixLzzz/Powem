@@ -9,9 +9,11 @@
       <mat-form-field appearance="outline" class="field-category">
         <mat-label>Categorie</mat-label>
         <mat-select required [(ngModel)]="selectedValue" name="category">
-          <mat-option *ngFor="let cat of category" [value]="cat.value">
-            {{cat.viewValue}}
-          </mat-option>
+          @for (cat of category; track cat) {
+            <mat-option [value]="cat.value">
+              {{cat.viewValue}}
+            </mat-option>
+          }
         </mat-select>
       </mat-form-field>
 
@@ -28,7 +30,9 @@
 
         <h4>Ajouter une photo</h4>
         <input type="file" (change)="detectFiles($event)" class="file-input" accept="image/*">
-        <p class="text-success" *ngIf="fileUploaded">Fichier charge !</p>
+        @if (fileUploaded) {
+          <p class="text-success">Fichier charge !</p>
+        }
 
         <div class="checkbox-row">
           <mat-checkbox #check [checked]="checked" name="checked" (change)="handleCheckChange(check.checked)">Prose</mat-checkbox>

@@ -24,7 +24,9 @@
 
         <h4>Ajouter une photo</h4>
         <input type="file" (change)="detectFiles($event)" class="file-input" accept="image/*">
-        <p class="text-success" *ngIf="fileUploaded">Fichier charge !</p>
+        @if (fileUploaded) {
+          <p class="text-success">Fichier charge !</p>
+        }
 
         <div style="margin-top:24px;">
           <button class="pill-btn" [disabled]="skillForm.invalid" type="submit">Enregistrer</button>

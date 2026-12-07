@@ -3,7 +3,7 @@ import { Subject } from 'rxjs';
 import { Poem } from 'src/app/models/poem.model'
 import firebase from 'firebase/compat/app';
 import 'firebase/compat/database';
-import { DataSnapshot } from '@angular/fire/compat/database/interfaces';
+type DataSnapshot = firebase.database.DataSnapshot;
 import { Observable } from 'rxjs';
 import { HttpClient } from '@angular/common/http'
 import { CloudinaryService } from './cloudinary.service';

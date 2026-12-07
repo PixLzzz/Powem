@@ -1,9 +1,13 @@
-<div *ngIf="percentage | async as pct">
-  <progress [value]="pct" max="100"></progress>
-  {{ pct }}%
-</div>
+@if (percentage | async; as pct) {
+  <div>
+    <progress [value]="pct" max="100"></progress>
+    {{ pct }}%
+  </div>
+}
 
-<div *ngIf="downloadURL as url">
-  <h3>Results!</h3>
-  <a [href]="url" target="_blank" rel="noopener">Download Me!</a>
-</div>
+@if (downloadURL; as url) {
+  <div>
+    <h3>Results!</h3>
+    <a [href]="url" target="_blank" rel="noopener">Download Me!</a>
+  </div>
+}
