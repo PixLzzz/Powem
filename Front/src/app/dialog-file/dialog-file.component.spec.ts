@@ -1,5 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
+import { TestUiModule, testProviders } from '../../testing/test-helpers';
 import { DialogFileComponent } from './dialog-file.component';
 
 describe('DialogFileComponent', () => {
@@ -8,15 +9,15 @@ describe('DialogFileComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ DialogFileComponent ]
-    })
-    .compileComponents();
-  });
+      imports: [TestUiModule],
+      declarations: [DialogFileComponent],
+      providers: testProviders(),
+    }).compileComponents();
 
-  beforeEach(() => {
     fixture = TestBed.createComponent(DialogFileComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
+    await fixture.whenStable();
   });
 
   it('should create', () => {

@@ -10,8 +10,5 @@
   "include": [
     "src/**/*.spec.ts",
     "src/**/*.d.ts"
-  ],
-  "files": [
-    "src/app/app.module.ts"
   ]
 }

@@ -1,6 +1,8 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
+import { TestUiModule, testProviders } from '../../testing/test-helpers';
 import { OtherComponent } from './other.component';
+import { OtherListComponent } from '../other-list/other-list.component';
 
 describe('OtherComponent', () => {
   let component: OtherComponent;
@@ -8,15 +10,15 @@ describe('OtherComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ OtherComponent ]
-    })
-    .compileComponents();
-  });
+      imports: [TestUiModule],
+      declarations: [OtherComponent, OtherListComponent],
+      providers: testProviders(),
+    }).compileComponents();
 
-  beforeEach(() => {
     fixture = TestBed.createComponent(OtherComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
+    await fixture.whenStable();
   });
 
   it('should create', () => {

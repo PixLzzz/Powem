@@ -1,5 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
+import { TestUiModule, testProviders } from '../../testing/test-helpers';
 import { AddSkillComponent } from './add-skill.component';
 
 describe('AddSkillComponent', () => {
@@ -8,15 +9,15 @@ describe('AddSkillComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ AddSkillComponent ]
-    })
-    .compileComponents();
-  });
+      imports: [TestUiModule],
+      declarations: [AddSkillComponent],
+      providers: testProviders(),
+    }).compileComponents();
 
-  beforeEach(() => {
     fixture = TestBed.createComponent(AddSkillComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
+    await fixture.whenStable();
   });
 
   it('should create', () => {

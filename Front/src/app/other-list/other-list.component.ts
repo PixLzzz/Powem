@@ -69,7 +69,8 @@ export class OtherListComponent implements OnInit {
   
   ngOnDestroy() {
     if (this.authUnsubscribe) { this.authUnsubscribe(); }
-    this.othersSubscription.unsubscribe();
+    this.othersSubscription?.unsubscribe();
+    this.catSubscription?.unsubscribe();
   }
 
   applyFilter(filterValue: string) {

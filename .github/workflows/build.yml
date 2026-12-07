@@ -2,9 +2,33 @@ name: Publish Docker image
 on:
   push:
     branches: [dev, main, master]
+  pull_request:
+    branches: [dev, main, master]
 jobs:
+  test:
+    name: Unit tests
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Front
+    steps:
+      - name: Check out the repo
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: Front/package-lock.json
+      - name: Install dependencies
+        run: npm ci
+      - name: Run unit tests
+        run: npm test -- --watch=false
+
   push_to_registry:
     name: Push Docker image to Docker Hub
+    needs: test
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
     steps:
       - name: Check out the repo

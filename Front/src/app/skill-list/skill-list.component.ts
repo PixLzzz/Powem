@@ -50,7 +50,7 @@ export class SkillListComponent implements OnInit {
   }
   
   ngOnDestroy() {
-    this.skillsSubscription.unsubscribe();
+    this.skillsSubscription?.unsubscribe();
   }
 
   applyFilter(filterValue: string) {
