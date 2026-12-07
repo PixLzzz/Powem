@@ -1,27 +1,11 @@
 # Front
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 9.0.1.
+Application Angular 21 de Powem. Voir le [README principal](../README.md) pour la présentation du projet.
 
-## Development server
+| Commande | Rôle |
+|----------|------|
+| `npm start` | Serveur de développement sur `http://localhost:1400/` |
+| `npm run build` | Build dans `dist/Front` (servi par nginx dans l'image Docker) |
+| `npm test` | Tests unitaires avec Vitest (`npm test -- --watch=false` pour un seul passage) |
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The app will automatically reload if you change any of the source files.
-
-## Code scaffolding
-
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
-
-## Build
-
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory. Use the `--prod` flag for a production build.
-
-## Running unit tests
-
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
-
-## Running end-to-end tests
-
-Run `ng e2e` to execute the end-to-end tests via [Protractor](http://www.protractortest.org/).
-
-## Further help
-
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI README](https://github.com/angular/angular-cli/blob/master/README.md).
+Node.js 20.19+ ou 22+ est requis.

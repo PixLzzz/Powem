@@ -1,5 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
+import { TestUiModule, testProviders } from '../../../testing/test-helpers';
 import { UploadListComponent } from './upload-list.component';
 
 describe('UploadListComponent', () => {
@@ -8,15 +9,17 @@ describe('UploadListComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ UploadListComponent ]
-    })
-    .compileComponents();
-  });
+      imports: [TestUiModule],
+      declarations: [UploadListComponent],
+      providers: testProviders(),
+    }).compileComponents();
 
-  beforeEach(() => {
     fixture = TestBed.createComponent(UploadListComponent);
     component = fixture.componentInstance;
+    component.file = new File(['x'], 'x.txt');
+    component.id = 0;
     fixture.detectChanges();
+    await fixture.whenStable();
   });
 
   it('should create', () => {

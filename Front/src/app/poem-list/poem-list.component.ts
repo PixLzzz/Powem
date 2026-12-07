@@ -68,7 +68,8 @@ export class PoemListComponent implements OnInit {
   
   ngOnDestroy() {
     if (this.authUnsubscribe) { this.authUnsubscribe(); }
-    this.poemsSubscription.unsubscribe();
+    this.poemsSubscription?.unsubscribe();
+    this.catSubscription?.unsubscribe();
   }
 
   applyFilter(filterValue: string) {

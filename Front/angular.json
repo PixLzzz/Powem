@@ -60,6 +60,12 @@
                   "maximumError": "10kb"
                 }
               ]
+            },
+            "test": {
+              "aot": false,
+              "optimization": false,
+              "sourceMap": true,
+              "extractLicenses": false
             }
           }
         },
@@ -85,7 +91,7 @@
           "builder": "@angular/build:unit-test",
           "options": {
             "tsConfig": "tsconfig.spec.json",
-            "buildTarget": "Front:build"
+            "buildTarget": "Front:build:test"
           }
         }
       }
