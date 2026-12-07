@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { MailSnackbarComponent } from './mail-snackbar.component';
 
@@ -6,12 +6,12 @@ describe('MailSnackbarComponent', () => {
   let component: MailSnackbarComponent;
   let fixture: ComponentFixture<MailSnackbarComponent>;
 
-  beforeEach(async(() => {
-    TestBed.configureTestingModule({
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
       declarations: [ MailSnackbarComponent ]
     })
     .compileComponents();
-  }));
+  });
 
   beforeEach(() => {
     fixture = TestBed.createComponent(MailSnackbarComponent);

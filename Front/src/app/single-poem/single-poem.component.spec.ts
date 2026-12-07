@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { SinglePoemComponent } from './single-poem.component';
 
@@ -6,12 +6,12 @@ describe('SinglePoemComponent', () => {
   let component: SinglePoemComponent;
   let fixture: ComponentFixture<SinglePoemComponent>;
 
-  beforeEach(async(() => {
-    TestBed.configureTestingModule({
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
       declarations: [ SinglePoemComponent ]
     })
     .compileComponents();
-  }));
+  });
 
   beforeEach(() => {
     fixture = TestBed.createComponent(SinglePoemComponent);
