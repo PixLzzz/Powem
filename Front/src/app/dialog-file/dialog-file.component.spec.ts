@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { DialogFileComponent } from './dialog-file.component';
 
@@ -6,12 +6,12 @@ describe('DialogFileComponent', () => {
   let component: DialogFileComponent;
   let fixture: ComponentFixture<DialogFileComponent>;
 
-  beforeEach(async(() => {
-    TestBed.configureTestingModule({
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
       declarations: [ DialogFileComponent ]
     })
     .compileComponents();
-  }));
+  });
 
   beforeEach(() => {
     fixture = TestBed.createComponent(DialogFileComponent);
